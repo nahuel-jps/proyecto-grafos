@@ -1,6 +1,10 @@
 #include <iostream>
 #include <vector>
 #include <list>
+#include <queue>
+#include <tuple>
+#include <fstream>
+
 
 using namespace std;
 
@@ -51,7 +55,7 @@ public:
 // 2. Lista de Adyacencia
 class GraphList {
 private:
-    vector<list<pair<int, int>>> adjList; // {destino, peso}
+    vector<list<pair<int, double>>> adjList;
     int vertices;
     bool isDirected;
 public:
@@ -60,16 +64,16 @@ public:
         isDirected = directed;
         adjList.resize(v);
     }
-    void addEdge(int u, int v, int weight = 1) {
+    void addEdge(int u, int v, double weight = 1.0) {
         adjList[u].push_back({ v, weight });
         if (!isDirected) {
             adjList[v].push_back({ u, weight });
         }
     }
     void removeEdge(int u, int v) {
-        adjList[u].remove_if([v](pair<int, int> p) { return p.first == v; });
+        adjList[u].remove_if([v](pair<int, double> p) { return p.first == v; });
         if (!isDirected) {
-            adjList[v].remove_if([u](pair<int, int> p) { return p.first == u; });
+            adjList[v].remove_if([u](pair<int, double> p) { return p.first == u; });
         }
     }
     bool hasEdge(int u, int v) {
@@ -91,8 +95,60 @@ public:
     int getVertices() {
         return vertices;
     }
-    vector<list<pair<int, int>>>& getList() {
+    vector<list<pair<int, double>>>& getList() {
         return adjList;
+    }
+
+    tuple<int, int, vector<int>> calcularIslasViales() {
+        vector<bool> visited(vertices, false);
+        int total_islas = 0;
+        vector<int> componente_gigante;
+
+        for (int i = 0; i < vertices; i++) {
+            if (!visited[i]) {
+                total_islas++;
+                vector<int> isla_actual;
+                queue<int> q;
+                q.push(i);
+                visited[i] = true;
+
+                while (!q.empty()) {
+                    int nodo_actual = q.front();
+                    q.pop();
+                    isla_actual.push_back(nodo_actual);
+
+                    for (auto& vecino : adjList[nodo_actual]) {
+                        int id_vecino = vecino.first;
+                        if (!visited[id_vecino]) {
+                            visited[id_vecino] = true;
+                            q.push(id_vecino);
+                        }
+                    }
+                }
+                if (isla_actual.size() > componente_gigante.size()) {
+                    componente_gigante = isla_actual;
+                }
+            }
+        }
+
+        return { total_islas, componente_gigante.size(), componente_gigante };
+    }
+
+    void exportarGrafoLimpio(const vector<int>& nodos_validos, const string& nombre_archivo) {
+        ofstream archivo(nombre_archivo);
+        archivo << "from_id,to_id,distance_m\n";
+
+        for (int u : nodos_validos) {
+            for (auto& vecino : adjList[u]) {
+                int v = vecino.first;
+                double peso = vecino.second;
+
+                if (u < v) {
+                    archivo << u << "," << v << "," << peso << "\n";
+                }
+            }
+        }
+        archivo.close();
     }
 };
 
