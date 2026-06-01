@@ -31,5 +31,6 @@
     <None Include="edges.csv" />
     <None Include="nodes.csv" />
     <None Include="Proyecto-AA.pdf" />
+    <None Include="edges_clean.csv" />
   </ItemGroup>
 </Project>
