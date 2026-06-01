@@ -4,6 +4,7 @@
 #include <queue>
 #include <tuple>
 #include <fstream>
+#include <algorithm>
 
 
 using namespace std;
@@ -152,10 +153,56 @@ public:
     }
 };
 
+
+class UnionFind {
+private:
+    vector<int> parent;
+    vector<int> rank;
+
+public:
+    UnionFind(int n) {
+        parent.resize(n);
+        rank.resize(n, 0);
+        for (int i = 0; i < n; i++) {
+            parent[i] = i;
+        }
+    }
+
+    int find(int i) {
+        if (parent[i] == i)
+            return i;
+        return parent[i] = find(parent[i]);
+    }
+
+    void unite(int i, int j) {
+        int root_i = find(i);
+        int root_j = find(j);
+
+        if (root_i != root_j) {
+            if (rank[root_i] < rank[root_j]) {
+                parent[root_i] = root_j;
+            }
+            else if (rank[root_i] > rank[root_j]) {
+                parent[root_j] = root_i;
+            }
+            else {
+                parent[root_j] = root_i;
+                rank[root_i]++;
+            }
+        }
+    }
+};
+
+
 // 3. Lista de Aristas
 struct Edge {
-    int u, v, weight;
-    Edge(int u, int v, int weight) : u(u), v(v), weight(weight) {}
+    int u, v;
+    double weight;
+
+    Edge(int u, int v, double weight) : u(u), v(v), weight(weight) {}
+    bool operator<(const Edge& other) const {
+        return weight < other.weight;
+    }
 };
 class EdgeList {
 private:
@@ -167,11 +214,8 @@ public:
         vertices = v;
         isDirected = directed;
     }
-    void addEdge(int u, int v, int weight = 1) {
+    void addEdge(int u, int v, double weight) {
         edges.push_back(Edge(u, v, weight));
-        if (!isDirected) {
-            edges.push_back(Edge(v, u, weight));
-        }
     }
     void printGraph() {
         cout << "Lista de Aristas:\n";
@@ -184,5 +228,19 @@ public:
     }
     int getVertices() {
         return vertices;
+    }
+
+    double calcularKruskalMST() {
+        double distancia_total_metros = 0.0;
+        sort(edges.begin(), edges.end());
+        UnionFind uf(vertices);
+
+        for (auto& edge : edges) {
+            if (uf.find(edge.u) != uf.find(edge.v)) {
+                uf.unite(edge.u, edge.v);
+                distancia_total_metros += edge.weight;
+            }
+        }
+        return distancia_total_metros;
     }
 };

@@ -42,7 +42,7 @@ int main() {
     cout << "Tiempo de carga de datos: " << duration_carga.count() << " segundos.\n\n";
 
 
-    // PROCESAMIENTO ANALÍTICO
+    // ISLAS VIALES
     auto start_islas = chrono::high_resolution_clock::now();
 
     int max_nodos_isla = 0;
@@ -103,11 +103,41 @@ int main() {
 
     auto end_export = chrono::high_resolution_clock::now();
     chrono::duration<double> duration_export = end_export - start_export;
-    cout << "Tiempo de limpieza y exportacion: " << duration_export.count() << " segundos.\n";
+    cout << "Tiempo de limpieza y exportacion: " << duration_export.count() << " segundos\n";
 
-    // Tiempo total
-    chrono::duration<double> duration_total = duration_carga + duration_islas + duration_export;
-    cout << "\nTIEMPO TOTAL DE EJECUCION: " << duration_total.count() << " segundos" << endl;
+    // RED DE EMERGENCIA MÍNIMA (MST)
+    auto start_mst = chrono::high_resolution_clock::now();
+    EdgeList grafo_mst(num_nodos, false);
+
+    ifstream archivo_mst("edges_clean.csv");
+    string linea_mst;
+    getline(archivo_mst, linea_mst);
+
+    while (getline(archivo_mst, linea_mst)) {
+        stringstream ss(linea_mst);
+        string dato;
+        vector<string> fila;
+
+        while (getline(ss, dato, ',')) {
+            fila.push_back(dato);
+        }
+
+        int from_node = stoi(fila[1]);
+        int to_node = stoi(fila[2]);
+        double distancia = stod(fila[3]);
+        grafo_mst.addEdge(from_node, to_node, distancia);
+    }
+    archivo_mst.close();
+
+    double distancia_total_m = grafo_mst.calcularKruskalMST();
+    double distancia_total_km = distancia_total_m / 1000.0;
+
+    auto end_mst = chrono::high_resolution_clock::now();
+    chrono::duration<double> duration_mst = end_mst - start_mst;
+
+    cout << "\n=== RESULTADOS: RED DE EMERGENCIA MINIMA ===" << endl;
+    cout << "Distancia total cubierta: " << distancia_total_km << " km." << endl;
+    cout << "Tiempo de ejecucion: " << duration_mst.count() << " segundos\n";
 
     return 0;
 }
