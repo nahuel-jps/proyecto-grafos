@@ -1,19 +1,19 @@
-﻿  proyecto_grafos.cpp
+﻿  implementaciones.cpp
 C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\tuple(132,47): warning C4267: 'inicializando': conversión de 'size_t' a '_Ty'; posible pérdida de datos
 C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\tuple(132,47): warning C4267:         with
 C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\tuple(132,47): warning C4267:         [
 C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\tuple(132,47): warning C4267:             _Ty=int
 C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\tuple(132,47): warning C4267:         ]
-  (compilando archivo de origen "proyecto_grafos.cpp")
+  (compilando archivo de origen "implementaciones.cpp")
       C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\tuple(132,47):
       el contexto de creación de instancias de la plantilla (el más antiguo primero) es
-          C:\Users\USUARIO\Desktop\Actual\Analisis_de_algoritmos\codigo\proyecto_grafos\proyecto_grafos\implementaciones.h(134,9):
+          C:\Users\USUARIO\Desktop\Actual\Analisis_de_algoritmos\codigo\proyecto_grafos\proyecto_grafos\implementaciones.h(135,9):
           Vea la referencia a la creación de una instancia de la función plantilla "std::tuple<int,int,std::vector<int,std::allocator<int>>>::tuple<int&,unsigned __int64,std::vector<int,std::allocator<int>>&,0>(_This2,unsigned __int64 &&,std::vector<int,std::allocator<int>> &) noexcept(false)" que se está compilando
           with
           [
               _This2=int &
           ]
-              C:\Users\USUARIO\Desktop\Actual\Analisis_de_algoritmos\codigo\proyecto_grafos\proyecto_grafos\implementaciones.h(134,9):
+              C:\Users\USUARIO\Desktop\Actual\Analisis_de_algoritmos\codigo\proyecto_grafos\proyecto_grafos\implementaciones.h(135,9):
               vea la primera referencia a “std::tuple<int,int,std::vector<int,std::allocator<int>>>::tuple” en “GraphList::calcularIslasViales”
           C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\tuple(349,16):
           Vea la referencia a la creación de una instancia de la función plantilla "std::tuple<int,int,std::vector<int,std::allocator<int>>>::tuple<std::_Exact_args_t,int&,_Ty,std::vector<int,std::allocator<int>>&,0>(_Tag,_This2,_Ty &&,std::vector<int,std::allocator<int>> &)" que se está compilando
@@ -40,4 +40,47 @@ C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.3520
               _Other=unsigned __int64
           ]
   
+  proyecto_grafos.cpp
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\tuple(132,47): warning C4267: 'inicializando': conversión de 'size_t' a '_Ty'; posible pérdida de datos
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\tuple(132,47): warning C4267:         with
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\tuple(132,47): warning C4267:         [
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\tuple(132,47): warning C4267:             _Ty=int
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\tuple(132,47): warning C4267:         ]
+  (compilando archivo de origen "proyecto_grafos.cpp")
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\tuple(132,47):
+      el contexto de creación de instancias de la plantilla (el más antiguo primero) es
+          C:\Users\USUARIO\Desktop\Actual\Analisis_de_algoritmos\codigo\proyecto_grafos\proyecto_grafos\implementaciones.h(135,9):
+          Vea la referencia a la creación de una instancia de la función plantilla "std::tuple<int,int,std::vector<int,std::allocator<int>>>::tuple<int&,unsigned __int64,std::vector<int,std::allocator<int>>&,0>(_This2,unsigned __int64 &&,std::vector<int,std::allocator<int>> &) noexcept(false)" que se está compilando
+          with
+          [
+              _This2=int &
+          ]
+              C:\Users\USUARIO\Desktop\Actual\Analisis_de_algoritmos\codigo\proyecto_grafos\proyecto_grafos\implementaciones.h(135,9):
+              vea la primera referencia a “std::tuple<int,int,std::vector<int,std::allocator<int>>>::tuple” en “GraphList::calcularIslasViales”
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\tuple(349,16):
+          Vea la referencia a la creación de una instancia de la función plantilla "std::tuple<int,int,std::vector<int,std::allocator<int>>>::tuple<std::_Exact_args_t,int&,_Ty,std::vector<int,std::allocator<int>>&,0>(_Tag,_This2,_Ty &&,std::vector<int,std::allocator<int>> &)" que se está compilando
+          with
+          [
+              _Ty=unsigned __int64,
+              _Tag=std::_Exact_args_t,
+              _This2=int &
+          ]
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\tuple(301,18):
+          Vea la referencia a la creación de una instancia de la función plantilla "std::tuple<int,std::vector<int,std::allocator<int>>>::tuple<std::_Exact_args_t,_Ty,std::vector<int,std::allocator<int>>&,0>(_Tag,_This2 &&,std::vector<int,std::allocator<int>> &)" que se está compilando
+          with
+          [
+              _Ty=unsigned __int64,
+              _Tag=std::_Exact_args_t,
+              _This2=unsigned __int64
+          ]
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\tuple(301,102):
+          Vea la referencia a la creación de una instancia de la función plantilla "std::_Tuple_val<_This>::_Tuple_val<_Ty>(_Other &&)" que se está compilando
+          with
+          [
+              _This=int,
+              _Ty=unsigned __int64,
+              _Other=unsigned __int64
+          ]
+  
+  Generando código...
   proyecto_grafos.vcxproj -> C:\Users\USUARIO\Desktop\Actual\Analisis_de_algoritmos\codigo\proyecto_grafos\x64\Debug\proyecto_grafos.exe

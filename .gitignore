@@ -1,0 +1,7 @@
+# Ignorar carpetas de compilación de Visual Studio
+x64/
+Debug/
+Release/
+*.obj
+*.pdb
+*.ilk
