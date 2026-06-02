@@ -139,5 +139,51 @@ int main() {
     cout << "Distancia total cubierta: " << distancia_total_km << " km." << endl;
     cout << "Tiempo de ejecucion: " << duration_mst.count() << " segundos\n";
 
+    cout << "\nCargando componente gigante limpia para analisis de rutas..." << endl;
+    GraphList grafo_limpio(num_nodos, false);
+
+    ifstream archivo_limpio_read("edges_clean.csv");
+    getline(archivo_limpio_read, linea); 
+
+    while (getline(archivo_limpio_read, linea)) {
+        stringstream ss(linea);
+        string dato;
+        vector<string> fila;
+        while (getline(ss, dato, ',')) {
+            fila.push_back(dato);
+        }
+        int from_node = stoi(fila[1]);
+        int to_node = stoi(fila[2]);
+        double distancia = stod(fila[3]);
+        grafo_limpio.addEdge(from_node, to_node, distancia);
+    }
+    archivo_limpio_read.close();
+
+    auto start_alcance = chrono::high_resolution_clock::now();
+
+    int nodo_prueba_origen = nodos_limpios[0];
+    double limite_distancia = 5000.0; 
+    int nodos_alcanzados = grafo_limpio.calcularAlcanceVehicular(nodo_prueba_origen, limite_distancia);
+
+    auto end_alcance = chrono::high_resolution_clock::now();
+    chrono::duration<double> duration_alcance = end_alcance - start_alcance;
+
+    cout << "\n=== RESULTADOS: ALCANCE VEHICULAR ===" << endl;
+    cout << "Desde el nodo [" << nodo_prueba_origen << "], se alcanzan: " << nodos_alcanzados << " nodos en un radio de 5 km." << endl;
+    cout << "Tiempo de ejecucion: " << duration_alcance.count() << " segundos." << endl;
+
+
+    auto start_diametro = chrono::high_resolution_clock::now();
+
+    double diametro_m = grafo_limpio.calcularDiametroVial();
+    double diametro_km = diametro_m / 1000.0;
+
+    auto end_diametro = chrono::high_resolution_clock::now();
+    chrono::duration<double> duration_diametro = end_diametro - start_diametro;
+
+    cout << "\n=== RESULTADOS: DIAMETRO VIAL ===" << endl;
+    cout << "El diametro de la componente gigante es: " << diametro_km << " km." << endl;
+    cout << "Tiempo de ejecucion: " << duration_diametro.count() << " segundos." << endl;
+
     return 0;
 }

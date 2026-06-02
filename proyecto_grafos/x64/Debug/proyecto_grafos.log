@@ -7,13 +7,13 @@ C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.3520
   (compilando archivo de origen "implementaciones.cpp")
       C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\tuple(132,47):
       el contexto de creación de instancias de la plantilla (el más antiguo primero) es
-          C:\Users\USUARIO\Desktop\Actual\Analisis_de_algoritmos\codigo\proyecto_grafos\proyecto_grafos\implementaciones.h(135,9):
+          C:\Users\jfsor\Dropbox\PC\Desktop\Proyecto grafos\proyecto-grafos\proyecto_grafos\implementaciones.h(224,9):
           Vea la referencia a la creación de una instancia de la función plantilla "std::tuple<int,int,std::vector<int,std::allocator<int>>>::tuple<int&,unsigned __int64,std::vector<int,std::allocator<int>>&,0>(_This2,unsigned __int64 &&,std::vector<int,std::allocator<int>> &) noexcept(false)" que se está compilando
           with
           [
               _This2=int &
           ]
-              C:\Users\USUARIO\Desktop\Actual\Analisis_de_algoritmos\codigo\proyecto_grafos\proyecto_grafos\implementaciones.h(135,9):
+              C:\Users\jfsor\Dropbox\PC\Desktop\Proyecto grafos\proyecto-grafos\proyecto_grafos\implementaciones.h(224,9):
               vea la primera referencia a “std::tuple<int,int,std::vector<int,std::allocator<int>>>::tuple” en “GraphList::calcularIslasViales”
           C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\tuple(349,16):
           Vea la referencia a la creación de una instancia de la función plantilla "std::tuple<int,int,std::vector<int,std::allocator<int>>>::tuple<std::_Exact_args_t,int&,_Ty,std::vector<int,std::allocator<int>>&,0>(_Tag,_This2,_Ty &&,std::vector<int,std::allocator<int>> &)" que se está compilando
@@ -49,13 +49,13 @@ C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.3520
   (compilando archivo de origen "proyecto_grafos.cpp")
       C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\tuple(132,47):
       el contexto de creación de instancias de la plantilla (el más antiguo primero) es
-          C:\Users\USUARIO\Desktop\Actual\Analisis_de_algoritmos\codigo\proyecto_grafos\proyecto_grafos\implementaciones.h(135,9):
+          C:\Users\jfsor\Dropbox\PC\Desktop\Proyecto grafos\proyecto-grafos\proyecto_grafos\implementaciones.h(224,9):
           Vea la referencia a la creación de una instancia de la función plantilla "std::tuple<int,int,std::vector<int,std::allocator<int>>>::tuple<int&,unsigned __int64,std::vector<int,std::allocator<int>>&,0>(_This2,unsigned __int64 &&,std::vector<int,std::allocator<int>> &) noexcept(false)" que se está compilando
           with
           [
               _This2=int &
           ]
-              C:\Users\USUARIO\Desktop\Actual\Analisis_de_algoritmos\codigo\proyecto_grafos\proyecto_grafos\implementaciones.h(135,9):
+              C:\Users\jfsor\Dropbox\PC\Desktop\Proyecto grafos\proyecto-grafos\proyecto_grafos\implementaciones.h(224,9):
               vea la primera referencia a “std::tuple<int,int,std::vector<int,std::allocator<int>>>::tuple” en “GraphList::calcularIslasViales”
           C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\tuple(349,16):
           Vea la referencia a la creación de una instancia de la función plantilla "std::tuple<int,int,std::vector<int,std::allocator<int>>>::tuple<std::_Exact_args_t,int&,_Ty,std::vector<int,std::allocator<int>>&,0>(_Tag,_This2,_Ty &&,std::vector<int,std::allocator<int>> &)" que se está compilando
@@ -83,4 +83,4 @@ C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.3520
           ]
   
   Generando código...
-  proyecto_grafos.vcxproj -> C:\Users\USUARIO\Desktop\Actual\Analisis_de_algoritmos\codigo\proyecto_grafos\x64\Debug\proyecto_grafos.exe
+  proyecto_grafos.vcxproj -> C:\Users\jfsor\Dropbox\PC\Desktop\Proyecto grafos\proyecto-grafos\x64\Debug\proyecto_grafos.exe

@@ -5,6 +5,7 @@
 #include <tuple>
 #include <fstream>
 #include <algorithm>
+#include <unordered_map>
 
 
 using namespace std;
@@ -59,6 +60,41 @@ private:
     vector<list<pair<int, double>>> adjList;
     int vertices;
     bool isDirected;
+    pair<int, double> encontrarNodoMasLejano(int nodo_origen) {
+        vector<double> dist(vertices, 1e18);
+        priority_queue<pair<double, int>, vector<pair<double, int>>, greater<pair<double, int>>> pq;
+
+        dist[nodo_origen] = 0.0;
+        pq.push({ 0.0, nodo_origen });
+
+        int nodo_mas_lejano = nodo_origen;
+        double max_dist = 0.0;
+
+        while (!pq.empty()) {
+            auto top = pq.top();
+            double d = top.first;
+            int u = top.second;
+            pq.pop();
+
+            if (d > dist[u]) continue;
+
+            if (d > max_dist) {
+                max_dist = d;
+                nodo_mas_lejano = u;
+            }
+
+            for (auto& vecino : adjList[u]) {
+                int v = vecino.first;
+                double peso = vecino.second;
+
+                if (d + peso < dist[v]) {
+                    dist[v] = d + peso;
+                    pq.push({ dist[v], v });
+                }
+            }
+        }
+        return { nodo_mas_lejano, max_dist };
+    }
 public:
     GraphList(int v, bool directed = false) {
         vertices = v;
@@ -98,6 +134,59 @@ public:
     }
     vector<list<pair<int, double>>>& getList() {
         return adjList;
+    }
+    int calcularAlcanceVehicular(int nodo_origen, double max_distancia) {
+        unordered_map<int, double> dist;
+        priority_queue<pair<double, int>, vector<pair<double, int>>, greater<pair<double, int>>> pq;
+
+        dist[nodo_origen] = 0.0;
+        pq.push({ 0.0, nodo_origen });
+        int nodos_alcanzados = 0;
+
+        while (!pq.empty()) {
+            auto top = pq.top();
+            double d = top.first;
+            int u = top.second;
+            pq.pop();
+
+            if (d > dist[u]) continue;
+
+            if (d > max_distancia) continue;
+
+            nodos_alcanzados++;
+
+            for (auto& vecino : adjList[u]) {
+                int v = vecino.first;
+                double peso = vecino.second;
+
+                if (d + peso <= max_distancia) {
+                    if (dist.find(v) == dist.end() || d + peso < dist[v]) {
+                        dist[v] = d + peso;
+                        pq.push({ dist[v], v });
+                    }
+                }
+            }
+        }
+        return nodos_alcanzados;
+    }
+
+    double calcularDiametroVial() {
+        int nodo_inicial = -1;
+        for (int i = 0; i < vertices; i++) {
+            if (!adjList[i].empty()) {
+                nodo_inicial = i;
+                break;
+            }
+        }
+        if (nodo_inicial == -1) return 0.0;
+
+        pair<int, double> primer_barrido = encontrarNodoMasLejano(nodo_inicial);
+        int nodo_A = primer_barrido.first;
+
+        pair<int, double> segundo_barrido = encontrarNodoMasLejano(nodo_A);
+        double diametro_metros = segundo_barrido.second;
+
+        return diametro_metros;
     }
 
     tuple<int, int, vector<int>> calcularIslasViales() {
